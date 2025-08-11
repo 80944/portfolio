@@ -1,0 +1,391 @@
+/* General Styles & Color Palette */
+:root {
+    --background-color: #121212;
+    --card-background: #1e1e1e;
+    --text-color: #e0e0e0;
+    --primary-color: #00e676; /* Vibrant Green */
+    --secondary-text-color: #a0a0a0;
+    --border-color: #333;
+    --transition-speed: 0.3s;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header & Hero Section */
+header {
+    text-align: center;
+    padding: 80px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.profile-pic {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--primary-color);
+    box-shadow: 0 0 15px rgba(0, 230, 118, 0.5);
+    margin-bottom: 20px;
+}
+
+header h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+header .title {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+header p {
+    max-width: 600px;
+    margin: 0 auto;
+    color: var(--secondary-text-color);
+}
+
+.social-links {
+    margin-top: 20px;
+}
+
+.social-links a {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    margin: 0 15px;
+    transition: color var(--transition-speed);
+}
+
+.social-links a:hover {
+    color: var(--text-color);
+}
+
+/* Main Sections */
+main {
+    padding: 40px 0;
+}
+
+section {
+    margin-bottom: 60px;
+    padding: 40px;
+    border-radius: 10px;
+    background-color: var(--card-background);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+section h2 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--primary-color);
+}
+
+/* Projects Section */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.project-card {
+    background-color: var(--background-color);
+    padding: 25px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+    cursor: pointer; /* Add cursor pointer to indicate it's clickable */
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(0, 230, 118, 0.2);
+}
+
+.project-card h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 10px;
+}
+
+.project-card p {
+    color: var(--secondary-text-color);
+    margin-bottom: 15px;
+}
+
+.project-links a {
+    display: inline-block;
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+    margin-right: 15px;
+    transition: color var(--transition-speed);
+}
+
+.project-links a:hover {
+    color: var(--text-color);
+}
+
+/* Modal and Image Gallery Styles */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.9);
+    animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-content {
+    position: relative;
+    margin: auto;
+    padding: 20px;
+    width: 80%;
+    max-width: 900px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-button {
+    position: absolute;
+    top: 15px;
+    right: 35px;
+    color: var(--text-color);
+    font-size: 40px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: var(--primary-color);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.gallery-container {
+    position: relative;
+    width: 100%;
+    height: 60vh;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.gallery-images {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+    height: 100%;
+}
+
+.gallery-image {
+    width: 100%;
+    min-width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.gallery-nav {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+}
+
+.gallery-nav-btn {
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    border-radius: 50%;
+    margin: 0 10px;
+}
+
+.gallery-nav-btn:hover {
+    background-color: var(--primary-color);
+}
+
+/* Skills Section */
+.skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.skill {
+    background-color: var(--background-color);
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 1rem;
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    transition: background-color var(--transition-speed);
+}
+
+.skill:hover {
+    background-color: var(--primary-color);
+    color: var(--background-color);
+}
+
+/* Contact Section */
+.contact-info {
+    text-align: center;
+}
+
+.contact-info p {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+
+.contact-info a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color var(--transition-speed);
+}
+
+.contact-info a:hover {
+    color: var(--text-color);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px 0;
+    border-top: 1px solid var(--border-color);
+    color: var(--secondary-text-color);
+}
+
+/*
+    Responsive Design - Tweaks for different screen sizes.
+    I've added a new media query for smaller screens to fine-tune the layout.
+*/
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2.5rem;
+    }
+
+    header .title {
+        font-size: 1.2rem;
+    }
+
+    section {
+        padding: 20px;
+    }
+
+    section h2 {
+        font-size: 2rem;
+    }
+
+    .modal-content {
+        width: 90%;
+    }
+
+    .gallery-nav-btn {
+        font-size: 1.5rem;
+        padding: 5px 10px;
+    }
+
+    .project-card {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Styles specifically for mobile phones */
+    header {
+        padding: 40px 0;
+    }
+
+    .profile-pic {
+        width: 120px;
+        height: 120px;
+    }
+
+    header h1 {
+        font-size: 2rem;
+    }
+
+    header .title {
+        font-size: 1rem;
+    }
+
+    section {
+        padding: 15px;
+    }
+    
+    section h2 {
+        font-size: 1.8rem;
+    }
+    
+    .social-links a {
+        font-size: 1.2rem;
+        margin: 0 10px;
+    }
+
+    .project-card {
+        padding: 15px;
+    }
+
+    .project-card h3 {
+        font-size: 1.2rem;
+    }
+
+    .contact-info p {
+        font-size: 1rem;
+    }
+
+    .skills-grid {
+        gap: 10px;
+    }
+
+    .skill {
+        font-size: 0.9rem;
+        padding: 8px 15px;
+    }
+    .gallery-nav-btn {
+        font-size: 1.2rem;
+        padding: 5px 8px;
+    }
+    .gallery-image {
+        object-fit: cover;
+    }}
+/* Dark Mode Styles */
